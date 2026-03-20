@@ -1,26 +1,32 @@
 ---
-name: ML System
-description: ML system, signal service, backtesting engine details
+name: ML System และ Backtesting Engine
+description: รายละเอียดระบบ ML และ walk-forward backtesting engine
 type: project
 ---
 
-# ML System — pprasit
+**ML System:**
+- `MlBootstrapService` — load/train model ตั้งแต่ startup (async, มี bootstrap window)
+- `MlModels` — model definitions
+- `MlSignalService` — แปลง model output เป็น trading signal
 
-## ML Components
-- **MlBootstrapService** — โหลดและ initialize ML model
-- **MlSignalService** — สร้าง trading signals จาก ML predictions
+**Backtesting Engine:**
+- `GridBacktestRunner` — รัน backtest แบบ grid search ข้าม parameter combinations
+- `WalkForwardEvaluator` — แบ่ง data เป็น windows แล้ว evaluate แต่ละช่วง
 
-## Backtesting
-- **GridBacktestRunner** — รัน backtest แบบ grid search
-- **WalkForwardEvaluator** — ประเมินผล walk-forward validation
+**Performance Metrics ที่ใช้:**
+- Win Rate (%)
+- Profit Factor
+- Max Drawdown (%)
+- Net Return (%)
+- Trade Count
 
-## Best Strategy
-- **S01-TP205-M4-P60** — ผล backtest: profit 18-27%/ปี
+**Entry/Exit Logic:**
+- Entry confirmation mode
+- Exit strategy modes
+- Trade expansion logic
 
-## Signal Flow
-```
-Market Data → Feature Engineering → ML Model → Signal → TradePlan
-```
+**ปัญหาที่เคยแก้:**
+- Candle storage bug — fixed การ store/retrieve OHLCV data ผิดพลาด
+- ML model loading — เพิ่ม bootstrap window เพื่อรอ async training ก่อนใช้งาน
 
-**Why:** ช่วย AI เข้าใจ ML pipeline
-**How to apply:** ใช้เมื่อต้องการแก้ไข ML components หรือเพิ่ม strategy ใหม่
+**How to apply:** เวลาแก้ backtesting code ระวัง WalkForwardEvaluator window boundary, อย่าให้ข้อมูล future leak เข้า training window

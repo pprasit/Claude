@@ -1,32 +1,43 @@
 ---
-name: Project Architecture
-description: Architecture, tech stack, data flow ของโปรเจค pprasit
+name: Crypto Dashboard Architecture
+description: โครงสร้างและ architecture ของโปรเจค Crypto-Main-UI WPF
 type: project
 ---
 
-# Project Architecture — pprasit
+WPF Desktop Application สำหรับ Cryptocurrency Trading Analysis เขียนด้วย C# / .NET
 
-## Overview
-WPF Desktop App สำหรับ Crypto Trading Analysis
+**Layered Architecture:**
+- **UI Layer**: WPF Controls และ Windows
+- **Services Layer**: Business logic และ data access
+- **Engine Layer**: Core trading, ML, backtesting
 
-## Tech Stack
-- Language: C#, .NET
-- UI: WPF
-- Engine: GridBacktestRunner, WalkForwardEvaluator
-- ML: MlBootstrapService, MlSignalService
+**โฟลเดอร์หลัก:**
+- `Engine/Backtest` — GridBacktestRunner, WalkForwardEvaluator
+- `Engine/Config` — AppSettings, configuration management
+- `Engine/Data` — CandleBuffer, data pipeline
+- `Engine/Evaluation` — performance metrics, strategy evaluation
+- `Engine/ML` — MlBootstrapService, MlModels, MlSignalService
+- `Engine/Signals` — signal generation logic
+- `Engine/Trading` — TradePlan, PortfolioHolding, TradeLot, PositionManagement
 
-## Data Flow
+**UI Components หลัก:**
+- `PriceChartControl` — chart visualization ราคา crypto
+- `PortfolioControl` — portfolio overview
+- `TradePlannerControl` — trade planning UI
+- `ModelEvalWindow` — ML model evaluation dashboard
+
+**Services หลัก:**
+- `SettingsService` — dynamic configuration
+- `CandleStorageService` — OHLCV data persistence
+- `ChartDataService` — data pipeline สำหรับ chart
+- `MlSignalService` — ML-based trading signal
+
+**Data Flow:**
 ```
 CandleBuffer → ChartDataService → UI visualization
 ML Model → MlSignalService → TradePlan → PortfolioHolding
 ```
 
-## Key Components
-- **GridBacktestRunner** — รัน backtest แบบ grid
-- **WalkForwardEvaluator** — ประเมิน walk-forward
-- **MlBootstrapService** — bootstrap ML model
-- **MlSignalService** — สร้าง ML signals
-- **ChartDataService** — จัดการ chart data
+**Why:** WPF เลือกเพราะรองรับ real-time charting และ data visualization ได้ดี, modular design ช่วยให้ test แต่ละ component แยกกันได้
 
-**Why:** ช่วย AI เข้าใจ architecture โดยไม่ต้องอ่าน codebase ใหม่ทุกครั้ง
-**How to apply:** ใช้เป็น reference เมื่อต้องการแก้ไขหรือเพิ่ม feature
+**How to apply:** เวลาแก้ไข feature ใดๆ ให้ระวัง data flow จาก CandleBuffer และไม่ทำลาย candle storage / ML signal chain

@@ -1,19 +1,20 @@
 ---
-name: Pending Work
-description: งานค้าง, next steps, และ decisions ที่รอการตัดสินใจ
+name: งานที่ค้างอยู่และ Next Steps
+description: สิ่งที่ยังไม่เสร็จหรือต้องทำต่อในโปรเจค
 type: project
 ---
 
-# Pending Work
+**งานที่ค้างอยู่ (ณ 2026-03-18):**
 
-## งานค้าง
-- [ ] Strategy deployment decision — เลือก strategy ที่จะ deploy จริง
-- [ ] ML model enhancement — ปรับปรุง model accuracy
-- [ ] Additional backtesting — ทดสอบ parameters เพิ่มเติม
+1. **Strategy Set Selection** — ยังต้องตัดสินใจว่า set ไหนจะ deploy จริง (ปัจจุบัน S01-TP205-M4-P60 เป็น best)
+2. **ML Model Enhancement** — model evaluation dashboard ยังต้องการ analysis เพิ่มเติม
+3. **Additional Backtesting** — ต้องการ test scenarios เพิ่มเพื่อ validate strategy robustness
+4. **ROI Optimization** — user ต้องการ maximize profit margin ให้สูงกว่า 18-27%/ปี
 
-## Next Steps
-- ติดตั้งระบบ auto memory ให้สมบูรณ์
-- ทดสอบ /memory-recall และ /recap commands
+**Thai Speech Recognition** (ปัญหา UX ไม่ใช่โปรเจค):
+- Claude Code ใช้ Web Speech API ของ browser
+- Windows ไม่มี native Thai speech recognition
+- Workaround: ใช้ Chrome + เพิ่ม Thai ใน Chrome language settings
+- สรุป: ใช้ text input แทนดีกว่าจนกว่าจะมี native support
 
-**Why:** ช่วย AI รู้ว่ามีงานอะไรค้างอยู่
-**How to apply:** อัปเดตทุกครั้งที่จบ session ด้วย /forward
+**How to apply:** เวลาเริ่ม session ใหม่ ให้ถามว่าต้องการทำงานต่อจากจุดไหน — strategy optimization หรือ ML enhancement

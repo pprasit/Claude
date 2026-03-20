@@ -1,24 +1,11 @@
 ---
-name: Feedback & Response Style
-description: วิธีที่ต้องการให้ AI ตอบและทำงาน
+name: Response Style Preferences
+description: How the user prefers Claude to communicate and respond
 type: feedback
 ---
 
-# Response Style Preferences
+Keep responses concise and direct. The user communicates in Thai and prefers practical action over lengthy explanations.
 
-## ภาษา
-- ตอบภาษาไทยเสมอ
-- ใช้ศัพท์เทคนิคภาษาอังกฤษได้ (เช่น backtest, ML, signal)
+**Why:** User has shown preference for getting things done quickly rather than long explanations.
 
-## สไตล์
-- กระชับ ตรงประเด็น ไม่อธิบายยาวเกินจำเป็น
-- ลงมือทำได้เลย ไม่ต้องรอถามยืนยันทุกขั้นตอน
-- ถ้าไม่แน่ใจ ถามสั้นๆ 1 คำถาม ไม่ใช่ 5 คำถาม
-
-## สิ่งที่ไม่ชอบ
-- อธิบาย obvious things
-- การพูดซ้ำสิ่งที่ user พูดมาแล้ว
-- การขึ้นต้นด้วย "แน่นอน!" หรือ "ยินดีช่วย!"
-
-**Why:** ช่วยให้ AI ตอบในแบบที่ user ต้องการ
-**How to apply:** ใช้ทุก session
+**How to apply:** Lead with action or answer, explain only what's necessary. Avoid restating what the user said.
